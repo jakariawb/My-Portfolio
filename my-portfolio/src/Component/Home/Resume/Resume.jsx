@@ -1,7 +1,161 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { FaDownload, FaPrint, FaArrowLeft, FaGithub, FaLinkedinIn, FaExternalLinkAlt } from 'react-icons/fa'
+import {
+  FaDownload,
+  FaPrint,
+  FaArrowLeft,
+  FaGithub,
+  FaLinkedinIn,
+  FaPhoneAlt,
+  FaExternalLinkAlt,
+} from 'react-icons/fa'
 import { MdEmail, MdLocationOn } from 'react-icons/md'
+
+const skillRows = [
+  {
+    category: 'Frontend',
+    items: 'HTML5, CSS3, Tailwind CSS, JavaScript, React.js (React Router, Hooks, Axios)',
+  },
+  {
+    category: 'Backend & Programming',
+    items: 'Python, Django, Node.js, Express.js, C',
+  },
+  {
+    category: 'Databases',
+    items: 'MySQL, MongoDB (MongoDB Community Server & MongoDB Atlas)',
+  },
+  {
+    category: 'Deployment & Tools',
+    items:
+      'Git, GitHub (Pull Requests, GitHub Pages, Actions), Vercel, Netlify, Firebase Hosting, VS Code, Figma, Canva',
+  },
+  {
+    category: 'Creative & AI Tools',
+    items: 'Google Flow, Kling AI (3D animation & visual asset prototyping)',
+  },
+  {
+    category: 'Strengths',
+    items: 'Responsive UI Design, Admin Panel Development, Team Collaboration, Problem Solving',
+  },
+]
+
+const experienceItems = [
+  {
+    title: 'Frontend & Backend Developer (Team Project Contributor) — Tech Infinity',
+    period: '2026 – Present',
+    location: 'Dhaka (Natun Bazar), Bangladesh',
+    bullets: [
+      <>
+        Contribute ~40% of frontend and backend development for <strong>Foyed Property</strong> (
+        <code className="font-code text-sky-300 print:text-slate-800">foyedproperty</code>), a real
+        estate buying, selling, renting, and leasing web application built alongside backend
+        teammates.
+      </>,
+      <>
+        Build frontend interfaces and navigation workflows for <strong>Foyed Maker</strong>, a
+        collaborative web application in the Tech Infinity product suite.
+      </>,
+      <>
+        Manage source control, team pull requests, and cloud deployment configurations using GitHub
+        and Vercel.
+      </>,
+    ],
+  },
+  {
+    title: 'Freelance Backend Developer — Fiverr',
+    period: 'December 2026 – Present',
+    location: 'Remote',
+    bullets: [
+      <>
+        Set up a freelance service profile focused on Python/Django backend admin panels and MySQL
+        database management for small web applications and business dashboards.
+      </>,
+    ],
+  },
+]
+
+const selectedProjects = [
+  {
+    name: 'Bistirno Inventory Management System',
+    tech: 'Collaborative — Python, Django, GitHub',
+    description: (
+      <>
+        Contributed backend and admin panel features to{' '}
+        <code className="font-code text-sky-300 print:text-slate-800">
+          rakibul1819/Bistirno_Inventory
+        </code>{' '}
+        via merged GitHub pull requests (November 2026). Supports an architecture, interior design,
+        and site management dashboard with peer-to-peer money transfers, cash-in/out workflows, and
+        searchable transaction history.
+      </>
+    ),
+  },
+  {
+    name: 'Foyed Property Website',
+    tech: 'Team Project — Full-Stack Web App, Vercel, GitHub',
+    description:
+      'Real estate platform for buying, selling, renting, and leasing properties; actively contributing frontend and backend modules and handling deployment pipelines on Vercel.',
+  },
+  {
+    name: 'Foyed Maker Website',
+    tech: 'Team Project — Frontend Web App',
+    description:
+      'Frontend development and live project deployment integration as part of the Tech Infinity web suite.',
+  },
+  {
+    name: 'Personal Portfolio Website',
+    tech: 'Full-Stack — Python, Django, MySQL, MongoDB, GitHub',
+    description:
+      'Developing a personal developer portfolio backed by a Django admin panel with MySQL/MongoDB storage and GitHub-based deployment pipelines.',
+  },
+  {
+    name: 'Build-Dragon-News',
+    tech: 'Web App — Vercel, Firebase Hosting, GitHub Actions',
+    description: (
+      <>
+        Built and maintained the{' '}
+        <code className="font-code text-sky-300 print:text-slate-800">
+          jakariawb/Build-Dragon-News
+        </code>{' '}
+        repository with automated deployment workflows configured for Vercel and Firebase Hosting.
+      </>
+    ),
+  },
+  {
+    name: 'Dev Shop / Digitross E-Commerce Storefront',
+    tech: 'Collaborative — b2roll, GitHub',
+    description: (
+      <>
+        Provisioned the <strong>Dev Shop</strong> online storefront for the Digitross project (May
+        2026) and collaborated on the{' '}
+        <code className="font-code text-sky-300 print:text-slate-800">digitross-application</code>{' '}
+        GitHub repository (July 2026).
+      </>
+    ),
+  },
+  {
+    name: 'ESP32 RFID Student ID Scanner Prototype',
+    tech: 'IoT / Hardware — ESP32, RC522, I2C OLED',
+    description:
+      'Built a microcontroller-based RFID scanner wired to an RC522 module and an I2C OLED display to scan student ID cards and display card UIDs.',
+  },
+  {
+    name: 'React & Frontend UI Practice Projects',
+    tech: 'React.js, React Router, Axios, HTML5, CSS3',
+    description: (
+      <>
+        Created <strong>LowDetails.jsx</strong> (a lawyer profile and appointment booking component
+        using <code className="font-code text-sky-300 print:text-slate-800">useParams</code>,{' '}
+        <code className="font-code text-sky-300 print:text-slate-800">useLoaderData</code>, and{' '}
+        <code className="font-code text-sky-300 print:text-slate-800">localStorage</code>), a{' '}
+        <code className="font-code text-sky-300 print:text-slate-800">/rider</code> data-fetching
+        module with <code className="font-code text-sky-300 print:text-slate-800">useEffect</code>{' '}
+        and Axios, and responsive pure HTML5/CSS3 layouts including dual desktop/mobile mockups and
+        an animated <strong>b2roll</strong> navigation bar with a CSS-only mobile menu toggle.
+      </>
+    ),
+  },
+]
 
 export default function Resume() {
   const handlePrint = () => {
@@ -20,7 +174,17 @@ export default function Resume() {
           <span>Back to Portfolio</span>
         </Link>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href="/cv.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sky-300 hover:text-white hover:border-sky-400/50 text-sm font-medium transition-all"
+          >
+            <FaExternalLinkAlt size={12} />
+            <span>A4 CV View</span>
+          </a>
+
           <button
             onClick={handlePrint}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-gray-200 hover:text-white hover:bg-slate-700 text-sm font-medium transition-all shadow-md cursor-pointer"
@@ -31,284 +195,217 @@ export default function Resume() {
 
           <a
             href="/resume.pdf"
-            download="Md_Jakaria_Resume.pdf"
+            download="Md_Jakaria_Jomaddar_CV.pdf"
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white hover:from-blue-500 hover:to-cyan-400 text-sm font-semibold transition-all shadow-lg shadow-sky-500/20"
           >
             <FaDownload size={14} />
-            <span>Download PDF</span>
+            <span>Download CV PDF</span>
           </a>
         </div>
       </div>
 
-      {/* Main Resume Sheet */}
+      {/* Main CV Sheet */}
       <div className="bg-slate-900/90 border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl print:bg-white print:text-black print:border-none print:shadow-none print:p-6 print:rounded-none">
         {/* Header */}
-        <header className="border-b border-white/10 print:border-gray-300 pb-6 mb-6">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold font-heading text-white print:text-black tracking-tight">
-                MD. <span className="gradient-text print:text-blue-700 print:[-webkit-text-fill-color:initial]">JAKARIA</span>
-              </h1>
-              <p className="text-lg font-medium text-sky-400 print:text-blue-700 mt-1">
-                Frontend & Full Stack (MERN) Web Developer
-              </p>
-              <p className="text-xs text-gray-400 print:text-gray-600 mt-1">
-                Computer Science & Engineering (CSE) Undergraduate
-              </p>
+        <header className="border-b-2 border-sky-500/40 print:border-[#0f3d6e] pb-5 mb-6">
+          <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-white print:text-[#0f3d6e] tracking-wide">
+            MD. <span className="gradient-text print:text-[#0f3d6e] print:[-webkit-text-fill-color:initial]">JAKARIA JOMADDAR</span>
+          </h1>
+          <p className="text-sm sm:text-base font-semibold text-sky-400 print:text-slate-700 mt-1">
+            Full-Stack &amp; Frontend Web Developer | B.Sc. in CSE Undergraduate
+          </p>
+          <div className="mt-2.5 space-y-1 text-xs sm:text-sm text-gray-300 print:text-slate-600">
+            <div className="flex items-center gap-2">
+              <MdLocationOn className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
+              <span>House 59/7, Sibhanbagh, Dhanmondi, Dhaka, Bangladesh</span>
             </div>
-
-            <div className="text-xs sm:text-sm text-gray-300 print:text-gray-700 space-y-1 text-left sm:text-right font-code">
-              <div className="flex items-center sm:justify-end gap-2">
-                <MdEmail className="text-sky-400 print:text-blue-700" />
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="flex items-center gap-1.5">
+                <FaPhoneAlt className="text-sky-400 print:text-[#0f3d6e] text-xs shrink-0" />
+                <a href="tel:+8801401813864" className="hover:underline">
+                  +880 1401-813864
+                </a>
+              </span>
+              <span className="text-gray-600 print:text-slate-400 hidden sm:inline">|</span>
+              <span className="flex items-center gap-1.5">
+                <MdEmail className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
                 <a href="mailto:jakariaja043@gmail.com" className="hover:underline">
                   jakariaja043@gmail.com
                 </a>
-              </div>
-              <div className="flex items-center sm:justify-end gap-2">
-                <MdLocationOn className="text-sky-400 print:text-blue-700" />
-                <span>Dhaka, Bangladesh</span>
-              </div>
-              <div className="flex items-center sm:justify-end gap-2">
-                <FaGithub className="text-sky-400 print:text-blue-700" />
-                <a href="https://github.com/jakariawb" target="_blank" rel="noreferrer" className="hover:underline">
+              </span>
+              <span className="text-gray-600 print:text-slate-400 hidden sm:inline">|</span>
+              <span className="flex items-center gap-1.5">
+                <FaGithub className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
+                <a
+                  href="https://github.com/jakariawb"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:underline"
+                >
                   github.com/jakariawb
                 </a>
-              </div>
-              <div className="flex items-center sm:justify-end gap-2">
-                <FaLinkedinIn className="text-sky-400 print:text-blue-700" />
-                <a href="https://www.linkedin.com/in/ja-jakaria-242b45366/" target="_blank" rel="noreferrer" className="hover:underline">
-                  linkedin.com/in/ja-jakaria
+              </span>
+              <span className="text-gray-600 print:text-slate-400 hidden sm:inline">|</span>
+              <span className="flex items-center gap-1.5">
+                <FaLinkedinIn className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
+                <a
+                  href="https://www.linkedin.com/in/ja-jakaria-242b45366/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:underline"
+                >
+                  linkedin.com/in/ja-jakaria-242b45366
                 </a>
-              </div>
+              </span>
             </div>
           </div>
         </header>
 
-        {/* Professional Summary */}
+        {/* Career Objective */}
         <section className="mb-6">
-          <h2 className="text-base font-bold uppercase tracking-wider text-sky-400 print:text-blue-800 border-b border-white/10 print:border-gray-300 pb-1 mb-2.5 font-code">
-            Professional Summary
+          <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-sky-400 print:text-[#0f3d6e] border-b border-white/10 print:border-slate-300 pb-1 mb-2.5 font-code">
+            Career Objective
           </h2>
-          <p className="text-xs sm:text-sm text-gray-300 print:text-gray-800 leading-relaxed">
-            Passionate Computer Science & Engineering (CSE) student and Frontend / MERN Stack Web Developer specializing in building fast, responsive, and accessible web applications. Experienced in crafting clean user interfaces and full-stack systems using React 19, Tailwind CSS v4, JavaScript (ES6+), Node.js, Express.js, and MongoDB with secure JWT and Firebase authentication.
+          <p className="text-xs sm:text-sm text-gray-300 print:text-slate-800 leading-relaxed">
+            Motivated Computer Science and Engineering undergraduate and hands-on web developer
+            skilled in building responsive user interfaces, admin dashboards, and database-driven
+            backends using React.js, Node.js, Python/Django, MySQL, and MongoDB. Seeking
+            internship, freelance, or junior frontend/full-stack developer opportunities to apply
+            practical web development skills to real-world products while continuing to grow in
+            software engineering.
           </p>
         </section>
 
         {/* Technical Skills */}
         <section className="mb-6">
-          <h2 className="text-base font-bold uppercase tracking-wider text-sky-400 print:text-blue-800 border-b border-white/10 print:border-gray-300 pb-1 mb-2.5 font-code">
+          <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-sky-400 print:text-[#0f3d6e] border-b border-white/10 print:border-slate-300 pb-1 mb-2.5 font-code">
             Technical Skills
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
-            <div>
-              <span className="font-semibold text-white print:text-black block mb-1">Frontend:</span>
-              <p className="text-gray-300 print:text-gray-700 leading-relaxed font-code text-xs">
-                React.js, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS v4, DaisyUI, Motion
-              </p>
-            </div>
-            <div>
-              <span className="font-semibold text-white print:text-black block mb-1">Backend & Database:</span>
-              <p className="text-gray-300 print:text-gray-700 leading-relaxed font-code text-xs">
-                Node.js, Express.js, MongoDB, RESTful APIs, Firebase Auth, JWT Security
-              </p>
-            </div>
-            <div>
-              <span className="font-semibold text-white print:text-black block mb-1">Tools & Platforms:</span>
-              <p className="text-gray-300 print:text-gray-700 leading-relaxed font-code text-xs">
-                Git, GitHub, VS Code, Vite, Postman, Figma, Netlify, Surge, Vercel, npm
-              </p>
-            </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs sm:text-sm border-collapse">
+              <tbody>
+                {skillRows.map((row) => (
+                  <tr key={row.category} className="align-top">
+                    <td className="py-1 pr-4 font-bold text-white print:text-slate-900 whitespace-nowrap w-44 sm:w-52">
+                      {row.category}:
+                    </td>
+                    <td className="py-1 text-gray-300 print:text-slate-700 leading-relaxed">
+                      {row.items}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 
-        {/* Featured Projects */}
+        {/* Experience & Collaborative Work */}
         <section className="mb-6">
-          <h2 className="text-base font-bold uppercase tracking-wider text-sky-400 print:text-blue-800 border-b border-white/10 print:border-gray-300 pb-1 mb-3 font-code">
-            Key Projects
+          <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-sky-400 print:text-[#0f3d6e] border-b border-white/10 print:border-slate-300 pb-1 mb-3 font-code">
+            Experience &amp; Collaborative Work
           </h2>
           <div className="space-y-4">
-            {/* Project 1 */}
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-white print:text-black">
-                    Foyed Maker — Online Document & CV Generator Platform
+            {experienceItems.map((exp) => (
+              <div key={exp.title}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-xs sm:text-sm font-bold text-white print:text-slate-900">
+                    {exp.title}
                   </h3>
-                  <a href="https://boisterous-dusk-071a2e.netlify.app/" target="_blank" rel="noreferrer" className="text-sky-400 print:text-blue-700 text-xs">
-                    <FaExternalLinkAlt size={10} />
-                  </a>
+                  <span className="text-xs text-gray-400 print:text-slate-600 italic font-code">
+                    {exp.period}
+                  </span>
                 </div>
-                <span className="text-[11px] font-code text-sky-300 print:text-blue-700">
-                  JavaScript · Tailwind CSS · HTML5 · CSS3 · Netlify Edge
-                </span>
+                <p className="text-xs text-sky-300/90 print:text-slate-700 mb-1.5">
+                  {exp.location}
+                </p>
+                <ul className="list-disc pl-5 text-xs sm:text-sm text-gray-300 print:text-slate-700 space-y-1">
+                  {exp.bullets.map((bullet, idx) => (
+                    <li key={idx}>{bullet}</li>
+                  ))}
+                </ul>
               </div>
-              <ul className="list-disc list-inside text-xs text-gray-300 print:text-gray-700 space-y-1">
-                <li>Built a SaaS document creation platform for CVs, formal letters, invoices, and legal agreements.</li>
-                <li>Developed interactive builders with real-time preview, automatic tax/invoice math, and A4 print export.</li>
-              </ul>
-            </div>
-
-            {/* Project 2 */}
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-white print:text-black">
-                    WalletPay — FinTech Money Transaction System
-                  </h3>
-                  <a href="https://jha-west1.surge.sh" target="_blank" rel="noreferrer" className="text-sky-400 print:text-blue-700 text-xs">
-                    <FaExternalLinkAlt size={10} />
-                  </a>
-                </div>
-                <span className="text-[11px] font-code text-sky-300 print:text-blue-700">
-                  React · Tailwind CSS · Node.js · Express · MongoDB
-                </span>
-              </div>
-              <ul className="list-disc list-inside text-xs text-gray-300 print:text-gray-700 space-y-1">
-                <li>Designed digital wallet flow inspired by bKash/Nagad with real-time balance calculations.</li>
-                <li>Engineered peer-to-peer money transfers, cash-in/out workflows, and searchable transaction history.</li>
-              </ul>
-            </div>
-          
-            {/* Project 3 */}
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-white print:text-black">
-                    Book Management & Library System
-                  </h3>
-                  <a href="https://github.com/jakariawb" target="_blank" rel="noreferrer" className="text-sky-400 print:text-blue-700 text-xs">
-                    <FaExternalLinkAlt size={10} />
-                  </a>
-                </div>
-                <span className="text-[11px] font-code text-sky-300 print:text-blue-700">
-                  React · Tailwind CSS · Firebase Auth · JWT · MongoDB
-                </span>
-              </div>
-              <ul className="list-disc list-inside text-xs text-gray-300 print:text-gray-700 space-y-1">
-                <li>Developed complete book inventory platform with full CRUD (Create, Read, Update, Delete) features.</li>
-                <li>Integrated Firebase authentication, JWT-protected endpoints, category filters, and pagination.</li>
-              </ul>
-            </div>
-
-            {/* Project 4 */}
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-white print:text-black">
-                    TechNexus — Gadget & Electronics Showcase
-                  </h3>
-                  <a href="https://github.com/jakariawb" target="_blank" rel="noreferrer" className="text-sky-400 print:text-blue-700 text-xs">
-                    <FaExternalLinkAlt size={10} />
-                  </a>
-                </div>
-                <span className="text-[11px] font-code text-sky-300 print:text-blue-700">
-                  React · Tailwind CSS · DaisyUI · Vite
-                </span>
-              </div>
-              <ul className="list-disc list-inside text-xs text-gray-300 print:text-gray-700 space-y-1">
-                <li>Engineered an e-commerce catalog featuring dynamic product search, category filtering, and cart state.</li>
-                <li>Implemented fully responsive layout with smooth UI transitions and notifications.</li>
-              </ul>
-            </div>
+            ))}
           </div>
         </section>
 
-        {/* {projects 5} */}
-
-         <div>
-              <div className="flex flex-wrap items-center justify-between gap-1 mb-1">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-bold text-white print:text-black">
-                    Bistirno_Inventory-main important 
-                  </h3>
-                  <a href="https://inventory.bistirno.com.bd/pages/dashboard.html" target="_blank" rel="noreferrer" className="text-sky-400 print:text-blue-700 text-xs">
-                    <FaExternalLinkAlt size={10} />
-                  </a>
-                </div>
-                <span className="text-[11px] font-code text-sky-300 print:text-blue-700">
-                 HTML, CSS, JavaScript , Python , Django
-                </span>
-              </div>
-              <ul className="list-disc list-inside text-xs text-gray-300 print:text-gray-700 space-y-1">
-  <li>Bistirno Inventory Management is an architecture, interior design, and site management dashboard for tracking projects, budgets, and materials.</li>
-  <li>Built core modules for project allocation, material requests, vendor procurement, purchase orders, and employee attendance & payroll.</li>
-  <li>Implemented real-time project progress tracking (Ongoing, Completed, Pending) with budget vs. spending breakdowns across multiple active sites.</li>
-</ul>
-            </div>
-
-        {/* Experience & Engineering Practice */}
+        {/* Selected Projects */}
         <section className="mb-6">
-          <h2 className="text-base font-bold uppercase tracking-wider text-sky-400 print:text-blue-800 border-b border-white/10 print:border-gray-300 pb-1 mb-2.5 font-code">
-            Experience & Development Journey
+          <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-sky-400 print:text-[#0f3d6e] border-b border-white/10 print:border-slate-300 pb-1 mb-3 font-code">
+            Selected Projects
           </h2>
-          <div className="space-y-3">
-            <div>
-              <div className="flex flex-wrap items-center justify-between">
-                <h3 className="text-sm font-bold text-white print:text-black">
-                  Frontend & Full Stack Developer (Project Engineering)
-                </h3>
-                <span className="text-xs text-gray-400 print:text-gray-600 font-code">
-                  2024 – Present · Remote
+          <ul className="list-disc pl-5 space-y-2.5 text-xs sm:text-sm text-gray-300 print:text-slate-700">
+            {selectedProjects.map((project) => (
+              <li key={project.name}>
+                <strong className="text-white print:text-slate-900">{project.name}</strong>{' '}
+                <span className="text-sky-300/90 print:text-slate-600 italic text-xs">
+                  ({project.tech})
                 </span>
-              </div>
-              <ul className="list-disc list-inside text-xs text-gray-300 print:text-gray-700 space-y-1 mt-1">
-                <li>Built production-ready web apps with responsive mobile-first layouts using React, Tailwind CSS, and DaisyUI.</li>
-                <li>Designed RESTful APIs, MongoDB schemas, and secure JWT / Firebase authentication flows.</li>
-              </ul>
-            </div>
-          </div>
+                <p className="mt-0.5 leading-relaxed">{project.description}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Education */}
         <section className="mb-6">
-          <h2 className="text-base font-bold uppercase tracking-wider text-sky-400 print:text-blue-800 border-b border-white/10 print:border-gray-300 pb-1 mb-2.5 font-code">
+          <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-sky-400 print:text-[#0f3d6e] border-b border-white/10 print:border-slate-300 pb-1 mb-2.5 font-code">
             Education
           </h2>
-          <div className="space-y-2.5">
-            <div>
-              <div className="flex flex-wrap items-center justify-between">
-                <h3 className="text-sm font-bold text-white print:text-black">
-                  Bachelor of Science in Computer Science & Engineering (CSE)
-                </h3>
-                <span className="text-xs text-gray-400 print:text-gray-600 font-code">
-                  Current Student · Bangladesh
-                </span>
-              </div>
-              <p className="text-xs text-gray-300 print:text-gray-700 mt-0.5">
-                Relevant Coursework: Data Structures & Algorithms, Database Management Systems (DBMS), Object-Oriented Programming (OOP), Web Engineering & System Design.
-              </p>
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center justify-between">
-                <h3 className="text-sm font-bold text-white print:text-black">
-                  Higher Secondary Certificate (HSC) — Science
-                </h3>
-                <span className="text-xs text-gray-400 print:text-gray-600 font-code">
-                  Completed · Bangladesh
-                </span>
-              </div>
-              <p className="text-xs text-gray-300 print:text-gray-700 mt-0.5">
-                Core Focus: Higher Mathematics, Physics, and Information & Communication Technology (ICT).
-              </p>
-            </div>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="text-xs sm:text-sm font-bold text-white print:text-slate-900">
+              Bachelor of Science (B.Sc.) in Computer Science and Engineering (CSE)
+            </h3>
+            <span className="text-xs text-gray-400 print:text-slate-600 italic font-code">
+              Fall 2026 – Present
+            </span>
           </div>
+          <p className="text-xs text-sky-300/90 print:text-slate-700 mb-1.5">
+            European University of Bangladesh (EUB) — Dhaka, Bangladesh
+          </p>
+          <ul className="list-disc pl-5 text-xs sm:text-sm text-gray-300 print:text-slate-700">
+            <li>
+              <strong className="text-white print:text-slate-900">Relevant Coursework:</strong>{' '}
+              Computer Fundamentals &amp; Lab, C Programming
+            </li>
+          </ul>
         </section>
 
-        {/* Core Competencies & Languages */}
-        <section>
-          <h2 className="text-base font-bold uppercase tracking-wider text-sky-400 print:text-blue-800 border-b border-white/10 print:border-gray-300 pb-1 mb-2.5 font-code">
-            Core Competencies & Languages
+        {/* Learning & Coding Practice */}
+        <section className="mb-6">
+          <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-sky-400 print:text-[#0f3d6e] border-b border-white/10 print:border-slate-300 pb-1 mb-2.5 font-code">
+            Learning &amp; Coding Practice
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-300 print:text-gray-700">
-            <div>
-              <span className="font-semibold text-white print:text-black">Strengths: </span>
-              Responsive UI/UX Implementation, Clean Modular Code, REST API Integration, Problem Solving
-            </div>
-            <div>
-              <span className="font-semibold text-white print:text-black">Languages: </span>
-              Bengali (Native), English (Professional Working Proficiency)
-            </div>
-          </div>
+          <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-gray-300 print:text-slate-700">
+            <li>
+              <strong className="text-white print:text-slate-900">Programming Hero (2026):</strong>{' '}
+              Participated in career guideline sessions and accessed free JavaScript, Python, and
+              web engineering crash-course resources.
+            </li>
+            <li>
+              <strong className="text-white print:text-slate-900">Problem-Solving Platforms:</strong>{' '}
+              Active learner accounts on{' '}
+              <strong className="text-white print:text-slate-900">Codewars</strong> (
+              <code className="font-code text-sky-300 print:text-slate-800">jakariawb</code>) and{' '}
+              <strong className="text-white print:text-slate-900">Exercism</strong> (since September
+              2026).
+            </li>
+          </ul>
+        </section>
+
+        {/* Languages & References */}
+        <section>
+          <h2 className="text-sm sm:text-base font-bold uppercase tracking-wider text-sky-400 print:text-[#0f3d6e] border-b border-white/10 print:border-slate-300 pb-1 mb-2.5 font-code">
+            Languages &amp; References
+          </h2>
+          <p className="text-xs sm:text-sm text-gray-300 print:text-slate-700 mb-1">
+            <strong className="text-white print:text-slate-900">Bangla:</strong> Native &nbsp;|&nbsp;{' '}
+            <strong className="text-white print:text-slate-900">English:</strong> Basic Working
+            Proficiency (Technical Reading &amp; Documentation)
+          </p>
+          <p className="text-xs sm:text-sm text-gray-300 print:text-slate-700">
+            <strong className="text-white print:text-slate-900">References:</strong> Available
+            upon request.
+          </p>
         </section>
       </div>
     </div>

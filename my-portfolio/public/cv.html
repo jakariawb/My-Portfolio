@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Md. Jakaria Jomaddar — CV</title>
+  <style>
+    @page {
+      size: 210mm 297mm;
+      margin: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #1f1f1f;
+      }
+    }
+
+    body {
+      padding: 24px 0;
+      margin: 0 auto;
+      max-width: 1160px !important;
+      border: none !important;
+      background: transparent !important;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      color: #1e293b;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto 12px auto;
+      padding: 15mm 16mm 12mm 16mm;
+      background-color: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media screen and (max-width: 600px) {
+      body {
+        padding: 16px 0;
+      }
+
+      .page {
+        width: 100%;
+        height: auto;
+        margin: 0 auto 8px auto;
+        border: none;
+        padding: 12px 20px;
+      }
+    }
+
+    .page-content {
+      flex: 1 1 0;
+      min-height: 0;
+      font-size: 9.6pt;
+      line-height: 1.44;
+    }
+
+    .page-content>*+* {
+      margin-top: 12px;
+    }
+
+    .page-content> :is(h1, h2, h3, h4)+* {
+      margin-top: 6px;
+    }
+
+    .page-footer {
+      flex-shrink: 0;
+      margin-top: auto;
+      padding-top: 4mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+
+    @media print {
+
+      *,
+      *::before,
+      *::after {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      html,
+      body {
+        padding: 0;
+        margin: 0;
+        background: none;
+      }
+
+      .page {
+        margin: 0;
+        border: none;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+
+    /* CV Typography & Layout */
+    .cv-header {
+      border-bottom: 2px solid #0f3d6e;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #0f3d6e;
+      line-height: 1.15;
+    }
+
+    .cv-role {
+      margin: 4px 0 6px 0;
+      font-size: 11pt;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .cv-contact {
+      margin: 0;
+      font-size: 9.5pt;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    .cv-contact span {
+      margin: 0 5px;
+      color: #94a3b8;
+    }
+
+    .cv-contact a {
+      color: #0f3d6e;
+      text-decoration: none;
+    }
+
+    h2.section-title {
+      margin: 14px 0 6px 0;
+      font-size: 11.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #0f3d6e;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+    }
+
+    .page-content>h2.section-title:first-child {
+      margin-top: 0;
+    }
+
+    p {
+      margin: 0 0 6px 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.4pt;
+      margin: 0;
+    }
+
+    .skills-table td {
+      padding: 2.5px 6px 2.5px 0;
+      vertical-align: top;
+      border: none;
+    }
+
+    .skills-table td.skill-cat {
+      font-weight: 700;
+      color: #1e293b;
+      width: 26%;
+      white-space: nowrap;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+      margin-top: 8px;
+    }
+
+    .entry-header:first-of-type {
+      margin-top: 4px;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 10pt;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .entry-meta {
+      font-size: 9.4pt;
+      color: #475569;
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 9.4pt;
+      color: #334155;
+      margin: 0 0 4px 0;
+    }
+
+    .project-list {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .project-list li {
+      margin-bottom: 5px;
+    }
+
+    .project-tech {
+      color: #475569;
+      font-style: italic;
+      font-size: 9.3pt;
+    }
+
+    .meta-line {
+      font-size: 9.5pt;
+      margin: 2px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <section class="page">
+    <div class="page-content">
+
+      <header class="cv-header">
+        <h1 class="cv-name">MD. JAKARIA JOMADDAR</h1>
+        <p class="cv-role">Full-Stack &amp; Frontend Web Developer | B.Sc. in CSE Undergraduate</p>
+        <p class="cv-contact">
+          House 59/7, Sibhanbagh, Dhanmondi, Dhaka, Bangladesh
+        </p>
+        <p class="cv-contact">
+          +880 1401-813864<span>|</span><a
+            href="mailto:jakariaja043@gmail.com">jakariaja043@gmail.com</a><span>|</span><a
+            href="https://github.com/jakariawb" target="_blank"
+            rel="noreferrer">github.com/jakariawb</a><span>|</span><a
+            href="https://www.linkedin.com/in/ja-jakaria-242b45366/" target="_blank"
+            rel="noreferrer">linkedin.com/in/ja-jakaria-242b45366</a>
+        </p>
+      </header>
+
+      <h2 class="section-title">Career Objective</h2>
+      <p>
+        Motivated Computer Science and Engineering undergraduate and hands-on web developer skilled in building
+        responsive user interfaces, admin dashboards, and database-driven backends using React.js, Node.js,
+        Python/Django, MySQL, and MongoDB. Seeking internship, freelance, or junior frontend/full-stack developer
+        opportunities to apply practical web development skills to real-world products while continuing to grow in
+        software engineering.
+      </p>
+
+      <h2 class="section-title">Technical Skills</h2>
+      <table class="skills-table">
+        <tbody>
+          <tr>
+            <td class="skill-cat">Frontend:</td>
+            <td>HTML5, CSS3, Tailwind CSS, JavaScript, React.js (React Router, Hooks, Axios)</td>
+          </tr>
+          <tr>
+            <td class="skill-cat">Backend &amp; Programming:</td>
+            <td>Python, Django, Node.js, Express.js, C</td>
+          </tr>
+          <tr>
+            <td class="skill-cat">Databases:</td>
+            <td>MySQL, MongoDB (MongoDB Community Server &amp; MongoDB Atlas)</td>
+          </tr>
+          <tr>
+            <td class="skill-cat">Deployment &amp; Tools:</td>
+            <td>Git, GitHub (Pull Requests, GitHub Pages, Actions), Vercel, Netlify, Firebase Hosting, VS Code, Figma,
+              Canva</td>
+          </tr>
+          <tr>
+            <td class="skill-cat">Creative &amp; AI Tools:</td>
+            <td>Google Flow, Kling AI (3D animation &amp; visual asset prototyping)</td>
+          </tr>
+          <tr>
+            <td class="skill-cat">Strengths:</td>
+            <td>Responsive UI Design, Admin Panel Development, Team Collaboration, Problem Solving</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="section-title">Experience &amp; Collaborative Work</h2>
+
+      <div class="entry-header">
+        <h3 class="entry-title">Frontend &amp; Backend Developer (Team Project Contributor) — Tech Infinity</h3>
+        <span class="entry-meta">2026 – Present</span>
+      </div>
+      <p class="entry-sub">Dhaka (Natun Bazar), Bangladesh</p>
+      <ul>
+        <li>Contribute ~40% of frontend and backend development for <strong>Foyed Property</strong>
+          (<code>foyedproperty</code>), a real estate buying, selling, renting, and leasing web application built
+          alongside backend teammates.</li>
+        <li>Build frontend interfaces and navigation workflows for <strong>Foyed Maker</strong>, a collaborative web
+          application in the Tech Infinity product suite.</li>
+        <li>Manage source control, team pull requests, and cloud deployment configurations using GitHub and Vercel.</li>
+      </ul>
+
+      <div class="entry-header">
+        <h3 class="entry-title">Freelance Backend Developer — Fiverr</h3>
+        <span class="entry-meta">December 2026 – Present</span>
+      </div>
+      <p class="entry-sub">Remote</p>
+      <ul>
+        <li>Set up a freelance service profile focused on Python/Django backend admin panels and MySQL database
+          management for small web applications and business dashboards.</li>
+      </ul>
+
+      <h2 class="section-title">Education</h2>
+      <div class="entry-header">
+        <h3 class="entry-title">Bachelor of Science (B.Sc.) in Computer Science and Engineering (CSE)</h3>
+        <span class="entry-meta">Fall 2026 – Present</span>
+      </div>
+      <p class="entry-sub">European University of Bangladesh (EUB) — Dhaka, Bangladesh</p>
+      <ul>
+        <li><strong>Relevant Coursework:</strong> Computer Fundamentals &amp; Lab, C Programming</li>
+      </ul>
+
+    </div>
+    <footer class="page-footer">
+      <span>Md. Jakaria Jomaddar — Curriculum Vitae</span>
+      <span>Page 1 of 2</span>
+    </footer>
+  </section>
+
+  <section class="page">
+    <div class="page-content">
+
+      <h2 class="section-title">Selected Projects</h2>
+      <ul class="project-list">
+        <li>
+          <strong>Bistirno Inventory Management System</strong> <span class="project-tech">(Collaborative — Python,
+            Django, GitHub)</span><br>
+          Contributed backend and admin panel features to <code>rakibul1819/Bistirno_Inventory</code> via merged GitHub
+          pull requests (November 2026). Supports an architecture, interior design, and site management dashboard with
+          peer-to-peer money transfers, cash-in/out workflows, and searchable transaction history.
+        </li>
+        <li>
+          <strong>Foyed Property Website</strong> <span class="project-tech">(Team Project — Full-Stack Web App, Vercel,
+            GitHub)</span><br>
+          Real estate platform for buying, selling, renting, and leasing properties; actively contributing frontend and
+          backend modules and handling deployment pipelines on Vercel.
+        </li>
+        <li>
+          <strong>Foyed Maker Website</strong> <span class="project-tech">(Team Project — Frontend Web App)</span><br>
+          Frontend development and live project deployment integration as part of the Tech Infinity web suite.
+        </li>
+        <li>
+          <strong>Personal Portfolio Website</strong> <span class="project-tech">(Full-Stack — Python, Django, MySQL,
+            MongoDB, GitHub)</span><br>
+          Developing a personal developer portfolio backed by a Django admin panel with MySQL/MongoDB storage and
+          GitHub-based deployment pipelines.
+        </li>
+        <li>
+          <strong>Build-Dragon-News</strong> <span class="project-tech">(Web App — Vercel, Firebase Hosting, GitHub
+            Actions)</span><br>
+          Built and maintained the <code>jakariawb/Build-Dragon-News</code> repository with automated deployment
+          workflows configured for Vercel and Firebase Hosting.
+        </li>
+        <li>
+          <strong>Dev Shop / Digitross E-Commerce Storefront</strong> <span class="project-tech">(Collaborative —
+            b2roll, GitHub)</span><br>
+          Provisioned the <strong>Dev Shop</strong> online storefront for the Digitross project (May 2026) and
+          collaborated on the <code>digitross-application</code> GitHub repository (July 2026).
+        </li>
+        <li>
+          <strong>ESP32 RFID Student ID Scanner Prototype</strong> <span class="project-tech">(IoT / Hardware — ESP32,
+            RC522, I2C OLED)</span><br>
+          Built a microcontroller-based RFID scanner wired to an RC522 module and an I2C OLED display to scan student ID
+          cards and display card UIDs.
+        </li>
+        <li>
+          <strong>React &amp; Frontend UI Practice Projects</strong> <span class="project-tech">(React.js, React Router,
+            Axios, HTML5, CSS3)</span><br>
+          Created <strong>LowDetails.jsx</strong> (a lawyer profile and appointment booking component using
+          <code>useParams</code>, <code>useLoaderData</code>, and <code>localStorage</code>), a <code>/rider</code>
+          data-fetching module with <code>useEffect</code> and Axios, and responsive pure HTML5/CSS3 layouts including
+          dual desktop/mobile mockups and an animated <strong>b2roll</strong> navigation bar with a CSS-only mobile menu
+          toggle.
+        </li>
+      </ul>
+
+      <h2 class="section-title">Learning &amp; Coding Practice</h2>
+      <ul>
+        <li><strong>Programming Hero (2026):</strong> Participated in career guideline sessions and accessed free
+          JavaScript, Python, and web engineering crash-course resources.</li>
+        <li><strong>Problem-Solving Platforms:</strong> Active learner accounts on <strong>Codewars</strong>
+          (<code>jakariawb</code>) and <strong>Exercism</strong> (since September 2026).</li>
+      </ul>
+
+      <h2 class="section-title">Languages &amp; References</h2>
+      <p class="meta-line"><strong>Bangla:</strong> Native &nbsp;|&nbsp; <strong>English:</strong> Basic Working
+        Proficiency (Technical Reading &amp; Documentation)</p>
+      <p class="meta-line"><strong>References:</strong> Available upon request.</p>
+
+    </div>
+    <footer class="page-footer">
+      <span>Md. Jakaria Jomaddar — Curriculum Vitae</span>
+      <span>Page 2 of 2</span>
+    </footer>
+  </section>
+</body>
+
+</html>

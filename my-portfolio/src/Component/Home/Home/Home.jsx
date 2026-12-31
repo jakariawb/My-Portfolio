@@ -76,7 +76,7 @@ export default function Home() {
 
               <a
                 href="/resume.pdf"
-                download="Md_Jakaria_Resume.pdf"
+                download="Md_Jakaria_Jomaddar_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-semibold text-sky-300 bg-slate-900/80 border border-sky-500/30 hover:border-sky-400 hover:bg-slate-800 transition-all duration-300 shadow-lg shadow-sky-500/10 transform hover:-translate-y-0.5"
@@ -90,7 +90,7 @@ export default function Home() {
                 className="flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold text-gray-200 hover:text-white bg-slate-900/60 border border-white/10 hover:border-sky-400/40 transition-all duration-300"
               >
                 <FaFileAlt size={13} />
-                <span>View Resume</span>
+                <span>View CV</span>
               </Link>
 
               <a

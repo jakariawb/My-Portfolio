@@ -42,6 +42,10 @@ const router = createBrowserRouter([
         path: '/resume',
         Component: Resume,
       },
+      {
+        path: '/cv',
+        Component: Resume,
+      },
     ],
   },
 ])

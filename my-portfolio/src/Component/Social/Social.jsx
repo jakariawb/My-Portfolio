@@ -64,13 +64,13 @@ export default function Social({ showResumeBtn = true, className = "" }) {
       {showResumeBtn && (
         <a
           href="/resume.pdf"
-          download="Md_Jakaria_Resume.pdf"
+          download="Md_Jakaria_Jomaddar_CV.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="group flex items-center gap-2.5 px-6 py-3 rounded-2xl text-sm font-semibold tracking-wide text-sky-300 bg-sky-950/40 border border-sky-500/30 hover:border-sky-400 hover:bg-sky-500/20 transition-all duration-300 shadow-lg shadow-sky-500/10 hover:shadow-sky-500/20 transform hover:-translate-y-0.5"
         >
           <FaDownload className="text-sky-400 group-hover:translate-y-0.5 transition-transform" />
-          <span>Download Resume</span>
+          <span>Download CV</span>
         </a>
       )}
     </div>
