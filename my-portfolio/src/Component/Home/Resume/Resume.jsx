@@ -5,6 +5,7 @@ import {
   FaPrint,
   FaArrowLeft,
   FaGithub,
+  FaGlobe,
   FaLinkedinIn,
   FaPhoneAlt,
   FaExternalLinkAlt,
@@ -105,8 +106,21 @@ const selectedProjects = [
   {
     name: 'Personal Portfolio Website',
     tech: 'Full-Stack — Python, Django, MySQL, MongoDB, GitHub',
-    description:
-      'Developing a personal developer portfolio backed by a Django admin panel with MySQL/MongoDB storage and GitHub-based deployment pipelines.',
+    description: (
+      <>
+        Developing a personal developer portfolio backed by a Django admin panel with MySQL/MongoDB
+        storage and GitHub-based deployment pipelines (
+        <a
+          href="https://agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app/"
+          target="_blank"
+          rel="noreferrer"
+          className="text-sky-300 print:text-[#0f3d6e] underline"
+        >
+          Live Site
+        </a>
+        ).
+      </>
+    ),
   },
   {
     name: 'Build-Dragon-News',
@@ -215,9 +229,23 @@ export default function Resume() {
             Full-Stack &amp; Frontend Web Developer | B.Sc. in CSE Undergraduate
           </p>
           <div className="mt-2.5 space-y-1 text-xs sm:text-sm text-gray-300 print:text-slate-600">
-            <div className="flex items-center gap-2">
-              <MdLocationOn className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
-              <span>House 59/7, Sibhanbagh, Dhanmondi, Dhaka, Bangladesh</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="flex items-center gap-2">
+                <MdLocationOn className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
+                <span>House 59/7, Sibhanbagh, Dhanmondi, Dhaka, Bangladesh</span>
+              </span>
+              <span className="text-gray-600 print:text-slate-400 hidden sm:inline">|</span>
+              <span className="flex items-center gap-1.5">
+                <FaGlobe className="text-sky-400 print:text-[#0f3d6e] text-xs shrink-0" />
+                <a
+                  href="https://agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:underline break-all"
+                >
+                  Portfolio: agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app
+                </a>
+              </span>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span className="flex items-center gap-1.5">
