@@ -1,5 +1,5 @@
 import React from 'react'
-import AboutImage from '../../../assets/1000191236.png'
+import AboutImage from '../../../assets/cv-photo.jpg'
 import { motion } from "motion/react"
 import { FaGraduationCap, FaCode, FaRocket, FaLaptopCode } from 'react-icons/fa'
 import { FiCheckCircle } from 'react-icons/fi'
@@ -76,8 +76,8 @@ export default function AboutMe() {
               <div className="relative rounded-3xl overflow-hidden bg-slate-900 border border-white/10 shadow-2xl">
                 <img
                   src={AboutImage}
-                  alt="Md. Jakaria"
-                  className="w-full h-auto object-cover aspect-square grayscale-[20%] group-hover:grayscale-0 transition duration-500"
+                  alt="Md. Jakaria Jomaddar"
+                  className="w-full h-auto object-cover object-top aspect-square grayscale-[20%] group-hover:grayscale-0 transition duration-500"
                 />
 
                 {/* Floating status tag */}

@@ -12,7 +12,7 @@ import Progress from '../ProgressBar/Progress'
 import Projects from '../Projects/Projects'
 import Education from '../Education/Education'
 import Contact from '../Contact/Contact'
-import heroAvatar from '../../../assets/1000191236.png'
+import heroAvatar from '../../../assets/cv-photo.jpg'
 
 export default function Home() {
   const stats = [
@@ -128,8 +128,8 @@ export default function Home() {
                 <div className="w-full h-full rounded-full overflow-hidden bg-slate-950 border-4 border-slate-900">
                   <img
                     src={heroAvatar}
-                    alt="Md. Jakaria"
-                    className="w-full h-full object-cover object-center"
+                    alt="Md. Jakaria Jomaddar"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
               </div>

@@ -6,12 +6,35 @@ import bookCover from '../../../assets/book-1771073_1280.jpg'
 import FoyedPropertyImage from '../../../assets/Foyed.png'
 import FoyedMakerImage from '../../../assets/FoyedMaker.png'
 import WalletPay from '../../../assets/walletpay.png'
+import BistirnoInventoryImage from '../../../assets/BistirnoInventory.jpg'
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null)
   const [filter, setFilter] = useState('all')
 
   const projects = [
+    {
+      id: 6,
+      title: "Bistirno Inventory Management System",
+      category: "Full Stack Web Application",
+      type: "fullstack",
+      image: BistirnoInventoryImage,
+      description: "An architecture, interior design, and warehouse inventory management system for tracking stock-in/stock-out, employee & client profiles, budgets, and analytics.",
+      longDescription: "Bistirno Inventory Management System is a full-stack web dashboard built with HTML, CSS, and JavaScript on the frontend, paired with a Python backend and Django admin panel. It supports warehouse overview, stock-in and stock-out tracking, quality checks, stock levels, employee & client profiles, and analytics metrics.",
+      features: [
+        "Warehouse Overview & Real-Time Stock Levels",
+        "Stock-In & Stock-Out Inventory Workflows",
+        "Employee & Client Profile Management",
+        "Quality Check & Analytics Dashboard",
+        "Python Backend & Django Admin Panel",
+        "Responsive UI Built with HTML, CSS & JavaScript"
+      ],
+      technologies: ["HTML5", "CSS3", "JavaScript", "Python", "Django"],
+      liveLink: "https://inventory.bistirno.com.bd/pages/dashboard.html",
+      clientRepo: "https://inventory.bistirno.com.bd/pages/dashboard.html",
+      gradient: "from-sky-600/30 via-indigo-600/20 to-slate-900",
+      featured: true
+    },
 
      {
       id: 5,

@@ -133,6 +133,25 @@
       border-bottom: 2px solid #0f3d6e;
       padding-bottom: 10px;
       margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cv-header-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cv-photo {
+      width: 26mm;
+      height: 32mm;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 4px;
+      border: 1.5px solid #0f3d6e;
+      flex-shrink: 0;
     }
 
     .cv-name {
@@ -275,32 +294,36 @@
     <div class="page-content">
 
       <header class="cv-header">
-        <h1 class="cv-name">MD. JAKARIA JOMADDAR</h1>
-        <p class="cv-role">Full-Stack &amp; Frontend Web Developer | B.Sc. in CSE Undergraduate</p>
-        <p class="cv-contact">
-          House 59/7, Sibhanbagh, Dhanmondi, Dhaka, Bangladesh
-        </p>
-        <p class="cv-contact">
-          Portfolio: <a href="https://agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app/" target="_blank"
-            rel="noreferrer">https://agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app/</a>
-        </p>
-        <p class="cv-contact">
-          +880 1401-813864<span>|</span><a
-            href="mailto:jakariaja043@gmail.com">jakariaja043@gmail.com</a><span>|</span><a
-            href="https://github.com/jakariawb" target="_blank"
-            rel="noreferrer">github.com/jakariawb</a><span>|</span><a
-            href="https://www.linkedin.com/in/ja-jakaria-242b45366/" target="_blank"
-            rel="noreferrer">linkedin.com/in/ja-jakaria-242b45366</a>
-        </p>
+        <div class="cv-header-info">
+          <h1 class="cv-name">MD. JAKARIA JOMADDAR</h1>
+          <p class="cv-role">Full-Stack &amp; Frontend Web Developer | B.Sc. in CSE Undergraduate</p>
+          <p class="cv-contact">
+            House 59/7, Sibhanbagh, Dhanmondi, Dhaka, Bangladesh
+          </p>
+          <p class="cv-contact">
+            +880 1401-813864<span>|</span><a href="mailto:jakariaja043@gmail.com">jakariaja043@gmail.com</a>
+          </p>
+          <p class="cv-contact">
+            <a href="https://github.com/jakariawb" target="_blank"
+              rel="noreferrer">github.com/jakariawb</a><span>|</span><a
+              href="https://www.linkedin.com/in/ja-jakaria-242b45366/" target="_blank"
+              rel="noreferrer">linkedin.com/in/ja-jakaria-242b45366</a>
+          </p>
+          <p class="cv-contact">
+            Portfolio: <a href="https://agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app/" target="_blank"
+              rel="noreferrer">https://agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app/</a>
+          </p>
+        </div>
+        <img class="cv-photo" src="cv-photo.jpg" alt="Md. Jakaria Jomaddar">
       </header>
 
       <h2 class="section-title">Career Objective</h2>
       <p>
         Motivated Computer Science and Engineering undergraduate and hands-on web developer skilled in building
         responsive user interfaces, admin dashboards, and database-driven backends using React.js, Node.js,
-        Python/Django, MySQL, and MongoDB. Seeking internship, freelance, or junior frontend/full-stack developer
-        opportunities to apply practical web development skills to real-world products while continuing to grow in
-        software engineering.
+        Express.js, MySQL, and MongoDB, with basic-level familiarity in Python and Django. Seeking internship,
+        freelance, or junior frontend/full-stack developer opportunities to apply practical web development skills to
+        real-world products while continuing to grow in software engineering.
       </p>
 
       <h2 class="section-title">Technical Skills</h2>
@@ -312,7 +335,7 @@
           </tr>
           <tr>
             <td class="skill-cat">Backend &amp; Programming:</td>
-            <td>Python, Django, Node.js, Express.js, C</td>
+            <td>Node.js, Express.js, C, Python (Basic), Django (Basic)</td>
           </tr>
           <tr>
             <td class="skill-cat">Databases:</td>
@@ -351,13 +374,13 @@
       </ul>
 
       <div class="entry-header">
-        <h3 class="entry-title">Freelance Backend Developer — Fiverr</h3>
+        <h3 class="entry-title">Freelance Web Developer — Fiverr</h3>
         <span class="entry-meta">December 2026 – Present</span>
       </div>
       <p class="entry-sub">Remote</p>
       <ul>
-        <li>Set up a freelance service profile focused on Python/Django backend admin panels and MySQL database
-          management for small web applications and business dashboards.</li>
+        <li>Set up a freelance service profile focused on responsive web dashboards, MySQL/MongoDB database management,
+          and basic-level Python/Django support for small web applications.</li>
       </ul>
 
       <h2 class="section-title">Education</h2>
@@ -383,11 +406,11 @@
       <h2 class="section-title">Selected Projects</h2>
       <ul class="project-list">
         <li>
-          <strong>Bistirno Inventory Management System</strong> <span class="project-tech">(Collaborative — Python,
-            Django, GitHub)</span><br>
-          Contributed backend and admin panel features to <code>rakibul1819/Bistirno_Inventory</code> via merged GitHub
-          pull requests (November 2026). Supports an architecture, interior design, and site management dashboard with
-          peer-to-peer money transfers, cash-in/out workflows, and searchable transaction history.
+          <strong>Bistirno Inventory Management System</strong> <span class="project-tech">(Collaborative — HTML, CSS,
+            JavaScript, Basic Python/Django, GitHub)</span><br>
+          Contributed updates to <code>rakibul1819/Bistirno_Inventory</code> via merged GitHub pull requests (November
+          2026) for an architecture, interior design, and site management dashboard with peer-to-peer money transfers,
+          cash-in/out workflows, and searchable transaction history.
         </li>
         <li>
           <strong>Foyed Property Website</strong> <span class="project-tech">(Team Project — Full-Stack Web App, Vercel,
@@ -400,11 +423,12 @@
           Frontend development and live project deployment integration as part of the Tech Infinity web suite.
         </li>
         <li>
-          <strong>Personal Portfolio Website</strong> <span class="project-tech">(Full-Stack — Python, Django, MySQL,
-            MongoDB, GitHub)</span><br>
-          Developing a personal developer portfolio backed by a Django admin panel with MySQL/MongoDB storage and
-          GitHub-based deployment pipelines (<a href="https://agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app/"
-            target="_blank" rel="noreferrer">Live Site</a>).
+          <strong>Personal Portfolio Website</strong> <span class="project-tech">(Frontend — React.js, Tailwind CSS,
+            Vite, Netlify, GitHub)</span><br>
+          Built and deployed a responsive personal developer portfolio with an interactive CV/resume view, project
+          showcase, and Netlify deployment pipeline (<a
+            href="https://agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app/" target="_blank"
+            rel="noreferrer">Live Site</a>).
         </li>
         <li>
           <strong>Build-Dragon-News</strong> <span class="project-tech">(Web App — Vercel, Firebase Hosting, GitHub

@@ -19,7 +19,7 @@ const skillRows = [
   },
   {
     category: 'Backend & Programming',
-    items: 'Python, Django, Node.js, Express.js, C',
+    items: 'Node.js, Express.js, C, Python (Basic), Django (Basic)',
   },
   {
     category: 'Databases',
@@ -63,13 +63,13 @@ const experienceItems = [
     ],
   },
   {
-    title: 'Freelance Backend Developer — Fiverr',
+    title: 'Freelance Web Developer — Fiverr',
     period: 'December 2026 – Present',
     location: 'Remote',
     bullets: [
       <>
-        Set up a freelance service profile focused on Python/Django backend admin panels and MySQL
-        database management for small web applications and business dashboards.
+        Set up a freelance service profile focused on responsive web dashboards, MySQL/MongoDB
+        database management, and basic-level Python/Django support for small web applications.
       </>,
     ],
   },
@@ -78,15 +78,15 @@ const experienceItems = [
 const selectedProjects = [
   {
     name: 'Bistirno Inventory Management System',
-    tech: 'Collaborative — Python, Django, GitHub',
+    tech: 'Collaborative — HTML, CSS, JavaScript, Basic Python/Django, GitHub',
     description: (
       <>
-        Contributed backend and admin panel features to{' '}
+        Contributed updates to{' '}
         <code className="font-code text-sky-300 print:text-slate-800">
           rakibul1819/Bistirno_Inventory
         </code>{' '}
-        via merged GitHub pull requests (November 2026). Supports an architecture, interior design,
-        and site management dashboard with peer-to-peer money transfers, cash-in/out workflows, and
+        via merged GitHub pull requests (November 2026) for an architecture, interior design, and
+        site management dashboard with peer-to-peer money transfers, cash-in/out workflows, and
         searchable transaction history.
       </>
     ),
@@ -105,11 +105,11 @@ const selectedProjects = [
   },
   {
     name: 'Personal Portfolio Website',
-    tech: 'Full-Stack — Python, Django, MySQL, MongoDB, GitHub',
+    tech: 'Frontend — React.js, Tailwind CSS, Vite, Netlify, GitHub',
     description: (
       <>
-        Developing a personal developer portfolio backed by a Django admin panel with MySQL/MongoDB
-        storage and GitHub-based deployment pipelines (
+        Built and deployed a responsive personal developer portfolio with an interactive CV/resume
+        view, project showcase, and Netlify deployment pipeline (
         <a
           href="https://agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app/"
           target="_blank"
@@ -221,72 +221,80 @@ export default function Resume() {
       {/* Main CV Sheet */}
       <div className="bg-slate-900/90 border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl print:bg-white print:text-black print:border-none print:shadow-none print:p-6 print:rounded-none">
         {/* Header */}
-        <header className="border-b-2 border-sky-500/40 print:border-[#0f3d6e] pb-5 mb-6">
-          <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-white print:text-[#0f3d6e] tracking-wide">
-            MD. <span className="gradient-text print:text-[#0f3d6e] print:[-webkit-text-fill-color:initial]">JAKARIA JOMADDAR</span>
-          </h1>
-          <p className="text-sm sm:text-base font-semibold text-sky-400 print:text-slate-700 mt-1">
-            Full-Stack &amp; Frontend Web Developer | B.Sc. in CSE Undergraduate
-          </p>
-          <div className="mt-2.5 space-y-1 text-xs sm:text-sm text-gray-300 print:text-slate-600">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="flex items-center gap-2">
-                <MdLocationOn className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
-                <span>House 59/7, Sibhanbagh, Dhanmondi, Dhaka, Bangladesh</span>
-              </span>
-              <span className="text-gray-600 print:text-slate-400 hidden sm:inline">|</span>
-              <span className="flex items-center gap-1.5">
-                <FaGlobe className="text-sky-400 print:text-[#0f3d6e] text-xs shrink-0" />
-                <a
-                  href="https://agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:underline break-all"
-                >
-                  Portfolio: agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app
-                </a>
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="flex items-center gap-1.5">
-                <FaPhoneAlt className="text-sky-400 print:text-[#0f3d6e] text-xs shrink-0" />
-                <a href="tel:+8801401813864" className="hover:underline">
-                  +880 1401-813864
-                </a>
-              </span>
-              <span className="text-gray-600 print:text-slate-400 hidden sm:inline">|</span>
-              <span className="flex items-center gap-1.5">
-                <MdEmail className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
-                <a href="mailto:jakariaja043@gmail.com" className="hover:underline">
-                  jakariaja043@gmail.com
-                </a>
-              </span>
-              <span className="text-gray-600 print:text-slate-400 hidden sm:inline">|</span>
-              <span className="flex items-center gap-1.5">
-                <FaGithub className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
-                <a
-                  href="https://github.com/jakariawb"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:underline"
-                >
-                  github.com/jakariawb
-                </a>
-              </span>
-              <span className="text-gray-600 print:text-slate-400 hidden sm:inline">|</span>
-              <span className="flex items-center gap-1.5">
-                <FaLinkedinIn className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
-                <a
-                  href="https://www.linkedin.com/in/ja-jakaria-242b45366/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:underline"
-                >
-                  linkedin.com/in/ja-jakaria-242b45366
-                </a>
-              </span>
+        <header className="border-b-2 border-sky-500/40 print:border-[#0f3d6e] pb-5 mb-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-5">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-2xl sm:text-3xl font-extrabold font-heading text-white print:text-[#0f3d6e] tracking-wide">
+              MD. <span className="gradient-text print:text-[#0f3d6e] print:[-webkit-text-fill-color:initial]">JAKARIA JOMADDAR</span>
+            </h1>
+            <p className="text-sm sm:text-base font-semibold text-sky-400 print:text-slate-700 mt-1">
+              Full-Stack &amp; Frontend Web Developer | B.Sc. in CSE Undergraduate
+            </p>
+            <div className="mt-2.5 space-y-1 text-xs sm:text-sm text-gray-300 print:text-slate-600">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span className="flex items-center gap-2">
+                  <MdLocationOn className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
+                  <span>House 59/7, Sibhanbagh, Dhanmondi, Dhaka, Bangladesh</span>
+                </span>
+                <span className="text-gray-600 print:text-slate-400 hidden sm:inline">|</span>
+                <span className="flex items-center gap-1.5">
+                  <FaGlobe className="text-sky-400 print:text-[#0f3d6e] text-xs shrink-0" />
+                  <a
+                    href="https://agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:underline break-all"
+                  >
+                    Portfolio: agent-6b3617279141aef366b2--jakariaportfoliosite.netlify.app
+                  </a>
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span className="flex items-center gap-1.5">
+                  <FaPhoneAlt className="text-sky-400 print:text-[#0f3d6e] text-xs shrink-0" />
+                  <a href="tel:+8801401813864" className="hover:underline">
+                    +880 1401-813864
+                  </a>
+                </span>
+                <span className="text-gray-600 print:text-slate-400 hidden sm:inline">|</span>
+                <span className="flex items-center gap-1.5">
+                  <MdEmail className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
+                  <a href="mailto:jakariaja043@gmail.com" className="hover:underline">
+                    jakariaja043@gmail.com
+                  </a>
+                </span>
+                <span className="text-gray-600 print:text-slate-400 hidden sm:inline">|</span>
+                <span className="flex items-center gap-1.5">
+                  <FaGithub className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
+                  <a
+                    href="https://github.com/jakariawb"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:underline"
+                  >
+                    github.com/jakariawb
+                  </a>
+                </span>
+                <span className="text-gray-600 print:text-slate-400 hidden sm:inline">|</span>
+                <span className="flex items-center gap-1.5">
+                  <FaLinkedinIn className="text-sky-400 print:text-[#0f3d6e] shrink-0" />
+                  <a
+                    href="https://www.linkedin.com/in/ja-jakaria-242b45366/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:underline"
+                  >
+                    linkedin.com/in/ja-jakaria-242b45366
+                  </a>
+                </span>
+              </div>
             </div>
           </div>
+
+          <img
+            src="/cv-photo.jpg"
+            alt="Md. Jakaria Jomaddar"
+            className="w-24 h-28 sm:w-28 sm:h-34 object-cover object-top rounded-xl border-2 border-sky-500/40 print:border-[#0f3d6e] print:rounded-md shadow-lg print:shadow-none shrink-0"
+          />
         </header>
 
         {/* Career Objective */}
@@ -297,10 +305,10 @@ export default function Resume() {
           <p className="text-xs sm:text-sm text-gray-300 print:text-slate-800 leading-relaxed">
             Motivated Computer Science and Engineering undergraduate and hands-on web developer
             skilled in building responsive user interfaces, admin dashboards, and database-driven
-            backends using React.js, Node.js, Python/Django, MySQL, and MongoDB. Seeking
-            internship, freelance, or junior frontend/full-stack developer opportunities to apply
-            practical web development skills to real-world products while continuing to grow in
-            software engineering.
+            backends using React.js, Node.js, Express.js, MySQL, and MongoDB, with basic-level
+            familiarity in Python and Django. Seeking internship, freelance, or junior
+            frontend/full-stack developer opportunities to apply practical web development skills to
+            real-world products while continuing to grow in software engineering.
           </p>
         </section>
 
