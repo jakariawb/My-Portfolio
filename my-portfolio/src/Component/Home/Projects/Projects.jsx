@@ -5,7 +5,7 @@ import { FaLaptopCode } from 'react-icons/fa'
 import bookCover from '../../../assets/book-1771073_1280.jpg'
 import FoyedPropertyImage from '../../../assets/Foyed.png'
 import FoyedMakerImage from '../../../assets/FoyedMaker.png'
-import WalletPay from '../../../assets/walletpay.png'
+import WalletPay from '../../../assets/WalletPay.png'
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null)
